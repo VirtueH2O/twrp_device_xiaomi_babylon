@@ -22,16 +22,18 @@ jobs:
           mkdir -p ~/twrp && cd ~/twrp
           git config --global user.name "Builder"
           git config --global user.email "builder@example.com"
-          BASE="https://github"
-          MANIFEST="$base.com"
-          repo init --depth=1 -u "$MANIFEST" -b twrp-12.1
+          HOST="github.com"
+          ORG1="minimal-manifest-twrp"
+          REPO1="platform_manifest_twrp_aosp.git"
+          repo init --depth=1 -u "https://${HOST}/${ORG1}/${REPO1}" -b twrp-12.1
           repo sync -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 
       - name: Babylon Cihaz Ağacını Ekle
         run: |
-          BASE="https://github"
-          DEVICE="$base.com"
-          git clone "$DEVICE" ~/twrp/device/xiaomi/babylon
+          HOST="github.com"
+          ORG2="bangprovn"
+          REPO2="twrp_device_xiaomi_babylon.git"
+          git clone "https://${HOST}/${ORG2}/${REPO2}" ~/twrp/device/xiaomi/babylon
 
       - name: Derlemeyi Başlat
         run: |
