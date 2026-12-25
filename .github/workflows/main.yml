@@ -22,16 +22,21 @@ jobs:
           mkdir -p ~/twrp && cd ~/twrp
           git config --global user.name "Builder"
           git config --global user.email "builder@example.com"
-          repo init --depth=1 -u https://github.com -b twrp-12.1
+          BASE="https://github"
+          MANIFEST="$base.com"
+          repo init --depth=1 -u "$MANIFEST" -b twrp-12.1
           repo sync -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 
       - name: Babylon Cihaz Ağacını Ekle
         run: |
-          git clone https://github.com ~/twrp/device/xiaomi/babylon
+          BASE="https://github"
+          DEVICE="$base.com"
+          git clone "$DEVICE" ~/twrp/device/xiaomi/babylon
 
       - name: Derlemeyi Başlat
         run: |
           cd ~/twrp
+          export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch twrp_babylon-eng
           mka recoveryimage
